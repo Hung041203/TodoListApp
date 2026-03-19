@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Tasks</string>
+    <string name="default_title">My Tasks</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_completed">Đã hoàn thành</string>
+    <string name="filter_incomplete">Chưa hoàn thành</string>
+    <string name="filter_today">Hôm nay</string>
+    <string name="filter_next_7_days">7 ngày tới</string>
+    <string name="filter_this_month">Tháng này</string>
+    <string name="dialog_title_filter">Chọn bộ lọc</string>
+    <string name="btn_filter">Lọc</string>
+    <string name="btn_cancel">Huỷ</string>
+    <string name="dialog_title_add_todo">Thêm công việc</string>
+    <string name="btn_add">Thêm</string>
+    <string name="msg_enter_title">Vui lòng nhập tiêu đề</string>
+    <string name="msg_select_deadline">Vui lòng chọn deadline</string>
+    <string name="msg_todo_added">Đã thêm công việc!</string>
+
+    <!-- Categories -->
+    <string name="cat_today">Today</string>
+    <string name="cat_next_7_days">Next 7 days</string>
+    <string name="cat_header_list">List</string>
+    <string name="cat_work_tasks">Work Tasks</string>
+    <string name="cat_study_goals">Study Goals</string>
+    <string name="cat_travel_plans">Travel Plans</string>
+    <string name="cat_daily_todos">Daily To-Dos</string>
+    <string name="cat_life_errands">Life Errands</string>
+    <string name="cat_header_filter">Filter</string>
+    <string name="cat_this_week">This week</string>
+    <string name="cat_overdue">Overdue</string>
+</resources>

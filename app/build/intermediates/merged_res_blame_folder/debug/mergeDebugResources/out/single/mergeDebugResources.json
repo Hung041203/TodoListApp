@@ -1,0 +1,178 @@
+[
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_add.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-mdpi_ic_dailytodos_foreground.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-mdpi/ic_dailytodos_foreground.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_dialog_add_category.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/dialog_add_category.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-hdpi_ic_dailytodos.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-hdpi/ic_dailytodos.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_lifeerrands.png.flat",
+        "source": "com.example.todoapp-main-33:/drawable/lifeerrands.png"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xhdpi_ic_dailytodos_foreground.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xhdpi/ic_dailytodos_foreground.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_filter.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_filter.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-mdpi_ic_dailytodos_round.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-mdpi/ic_dailytodos_round.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xxhdpi_ic_dailytodos.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xxhdpi/ic_dailytodos.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_home.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_dailytodos.png.flat",
+        "source": "com.example.todoapp-main-33:/drawable/dailytodos.png"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_studygoals.png.flat",
+        "source": "com.example.todoapp-main-33:/drawable/studygoals.png"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-hdpi_ic_dailytodos_foreground.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-hdpi/ic_dailytodos_foreground.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/menu_menu_main.xml.flat",
+        "source": "com.example.todoapp-main-33:/menu/menu_main.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_save.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_save.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-mdpi_ic_dailytodos.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-mdpi/ic_dailytodos.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_activity_category.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/activity_category.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xxxhdpi_ic_dailytodos_round.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xxxhdpi/ic_dailytodos_round.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xxhdpi_ic_dailytodos_foreground.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xxhdpi/ic_dailytodos_foreground.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_activity_splash.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_worktasks.png.flat",
+        "source": "com.example.todoapp-main-33:/drawable/worktasks.png"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_delete.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xxxhdpi_ic_dailytodos.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xxxhdpi/ic_dailytodos.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_bg_deadline_picker.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/bg_deadline_picker.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xhdpi_ic_dailytodos.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xhdpi/ic_dailytodos.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_chevron_right.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_chevron_right.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_travelplans.png.flat",
+        "source": "com.example.todoapp-main-33:/drawable/travelplans.png"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_bg_category_icon.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/bg_category_icon.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xxxhdpi_ic_dailytodos_foreground.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xxxhdpi/ic_dailytodos_foreground.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_item_category.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/item_category.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_activity_detail.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/activity_detail.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/font_roboto.xml.flat",
+        "source": "com.example.todoapp-main-33:/font/roboto.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_item_category_header.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/item_category_header.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xhdpi_ic_dailytodos_round.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xhdpi/ic_dailytodos_round.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_check_circle.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_check_circle.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_dialog_add_todo.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/dialog_add_todo.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-hdpi_ic_dailytodos_round.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-hdpi/ic_dailytodos_round.webp"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_schedule.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_schedule.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_activity_main.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_calendar.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_work.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_work.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/drawable_ic_shopping.xml.flat",
+        "source": "com.example.todoapp-main-33:/drawable/ic_shopping.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/layout_item_todo.xml.flat",
+        "source": "com.example.todoapp-main-33:/layout/item_todo.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-31:/mipmap-xxhdpi_ic_dailytodos_round.webp.flat",
+        "source": "com.example.todoapp-main-33:/mipmap-xxhdpi/ic_dailytodos_round.webp"
+    }
+]
