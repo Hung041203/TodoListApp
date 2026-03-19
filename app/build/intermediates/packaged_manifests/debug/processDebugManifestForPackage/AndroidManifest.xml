@@ -10,6 +10,9 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
 
     <permission
         android:name="com.example.todoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
@@ -53,6 +56,27 @@
         <receiver
             android:name="com.example.todoapp.database.NotificationReceiver"
             android:exported="false" />
+
+        <provider
+            android:name="com.example.todoapp.database.TodoProvider"
+            android:authorities="com.example.todoapp.provider"
+            android:exported="true" />
+
+        <receiver
+            android:name="com.example.todoapp.widget.TodoWidget"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/todo_widget_info" />
+        </receiver>
+
+        <service
+            android:name="com.example.todoapp.widget.TodoWidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"

@@ -15,7 +15,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "todo_db";
-    private static final int DATABASE_VERSION = 6; // Bumped to 6 for notes column
+    private static final int DATABASE_VERSION = 7; // Bumped to 7 for contact_info column
 
     // Table Todos
     public static final String TABLE_TODOS     = "todos";
@@ -25,6 +25,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_COMPLETED   = "completed";
     public static final String COL_CATEGORY    = "category";
     public static final String COL_NOTES       = "notes";
+    public static final String COL_CONTACT     = "contact_info";
 
     // Table Categories
     public static final String TABLE_CATEGORIES = "categories";
@@ -40,7 +41,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             COL_DEADLINE  + " TEXT, " +
             COL_COMPLETED + " INTEGER DEFAULT 0, " +
             COL_CATEGORY  + " TEXT, " +
-            COL_NOTES     + " TEXT" +
+            COL_NOTES     + " TEXT, " +
+            COL_CONTACT   + " TEXT" +
             ")";
 
     private static final String CREATE_TABLE_CATEGORIES =
@@ -75,6 +77,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         if (oldVersion < 6) {
             db.execSQL("ALTER TABLE " + TABLE_TODOS + " ADD COLUMN " + COL_NOTES + " TEXT");
         }
+        if (oldVersion < 7) {
+            db.execSQL("ALTER TABLE " + TABLE_TODOS + " ADD COLUMN " + COL_CONTACT + " TEXT");
+        }
     }
 
     // ── TODOS CRUD ──────────────────────────────────────────────────────────
@@ -86,6 +91,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(COL_COMPLETED, todo.isCompleted() ? 1 : 0);
         cv.put(COL_CATEGORY,  todo.getCategory());
         cv.put(COL_NOTES,     todo.getNotes());
+        cv.put(COL_CONTACT,   todo.getContactInfo());
         long id = db.insert(TABLE_TODOS, null, cv);
         db.close();
         return id;
@@ -107,6 +113,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cv.put(COL_COMPLETED, todo.isCompleted() ? 1 : 0);
         cv.put(COL_CATEGORY,  todo.getCategory());
         cv.put(COL_NOTES,     todo.getNotes());
+        cv.put(COL_CONTACT,   todo.getContactInfo());
         int rows = db.update(TABLE_TODOS, cv, COL_ID + "=?",
                 new String[]{String.valueOf(todo.getId())});
         db.close();
@@ -134,6 +141,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 t.setCompleted(c.getInt(c.getColumnIndexOrThrow(COL_COMPLETED)) == 1);
                 t.setCategory(c.getString(c.getColumnIndexOrThrow(COL_CATEGORY)));
                 t.setNotes(c.getString(c.getColumnIndexOrThrow(COL_NOTES)));
+                t.setContactInfo(c.getString(c.getColumnIndexOrThrow(COL_CONTACT)));
                 list.add(t);
             }
             c.close();

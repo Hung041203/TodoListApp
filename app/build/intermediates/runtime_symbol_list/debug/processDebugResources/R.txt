@@ -3200,9 +3200,11 @@ int id bounce 0x7f090060
 int id bounceBoth 0x7f090061
 int id bounceEnd 0x7f090062
 int id bounceStart 0x7f090063
+int id btnClearContact 0x7f090215
 int id btnDelete 0x7f090064
 int id btnPickGallery 0x7f090065
 int id btnSave 0x7f090066
+int id btnSyncCalendar 0x7f090217
 int id buttonPanel 0x7f090067
 int id cache_measures 0x7f090068
 int id callMeasure 0x7f090069
@@ -3281,6 +3283,7 @@ int id edge 0x7f0900b1
 int id edit_query 0x7f0900b2
 int id elastic 0x7f0900b3
 int id embed 0x7f0900b4
+int id empty_view 0x7f090211
 int id end 0x7f0900b5
 int id endToStart 0x7f0900b6
 int id enterAlways 0x7f0900b7
@@ -3348,6 +3351,7 @@ int id ivDeleteCategory 0x7f0900f4
 int id ivEditCategory 0x7f0900f5
 int id ivLogo 0x7f0900f6
 int id ivSelectedIcon 0x7f0900f7
+int id ivWidgetDone 0x7f090219
 int id jumpToEnd 0x7f0900f8
 int id jumpToStart 0x7f0900f9
 int id labeled 0x7f0900fa
@@ -3598,6 +3602,7 @@ int id transition_scene_layoutid_cache 0x7f0901ee
 int id transition_transform 0x7f0901ef
 int id triangle 0x7f0901f0
 int id tvAppName 0x7f0901f1
+int id tvAttachedContact 0x7f090216
 int id tvCategoryName 0x7f0901f2
 int id tvDeadline 0x7f0901f3
 int id tvDeadlinePicker 0x7f0901f4
@@ -3621,6 +3626,10 @@ int id view_tree_view_model_store_owner 0x7f090205
 int id visible 0x7f090206
 int id visible_removing_fragment_view_tag 0x7f090207
 int id west 0x7f090208
+int id widget_item_container 0x7f090218
+int id widget_item_deadline 0x7f090212
+int id widget_item_title 0x7f090213
+int id widget_list 0x7f090214
 int id withText 0x7f090209
 int id with_icon 0x7f09020a
 int id withinBounds 0x7f09020b
@@ -3768,6 +3777,7 @@ int layout dialog_add_todo 0x7f0c0031
 int layout item_category 0x7f0c0032
 int layout item_category_header 0x7f0c0033
 int layout item_todo 0x7f0c0034
+int layout item_todo_widget 0x7f0c0072
 int layout m3_alert_dialog 0x7f0c0035
 int layout m3_alert_dialog_actions 0x7f0c0036
 int layout m3_alert_dialog_title 0x7f0c0037
@@ -3829,6 +3839,7 @@ int layout select_dialog_item_material 0x7f0c006e
 int layout select_dialog_multichoice_material 0x7f0c006f
 int layout select_dialog_singlechoice_material 0x7f0c0070
 int layout support_simple_spinner_dropdown_item 0x7f0c0071
+int layout todo_widget 0x7f0c0073
 int menu menu_main 0x7f0e0000
 int mipmap ic_dailytodos 0x7f0f0000
 int mipmap ic_dailytodos_foreground 0x7f0f0001
@@ -7215,3 +7226,4 @@ int styleable ViewTransition_upDuration 13
 int styleable ViewTransition_viewTransitionMode 14
 int[] styleable include { 0x7f030132 }
 int styleable include_constraintSet 0
+int xml todo_widget_info 0x7f140000

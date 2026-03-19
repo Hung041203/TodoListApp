@@ -9,6 +9,7 @@ public class Todo implements Serializable {
     private boolean completed;
     private String category;
     private String notes;      // Added field for task description
+    private String contactInfo; // Name/Phone from system contacts
 
     public Todo() {}
 
@@ -46,4 +47,7 @@ public class Todo implements Serializable {
 
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
+
+    public String getContactInfo() { return contactInfo; }
+    public void setContactInfo(String contactInfo) { this.contactInfo = contactInfo; }
 }

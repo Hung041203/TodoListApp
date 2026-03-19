@@ -37,11 +37,14 @@ drawable worktasks
 font roboto
 id action_filter
 id action_search
+id btnClearContact
 id btnDelete
 id btnPickGallery
 id btnSave
+id btnSyncCalendar
 id cbDetailCompleted
 id cbDone
+id empty_view
 id etCategoryName
 id etDetailNotes
 id etDetailTitle
@@ -56,10 +59,12 @@ id ivDeleteCategory
 id ivEditCategory
 id ivLogo
 id ivSelectedIcon
+id ivWidgetDone
 id lvCategories
 id recyclerView
 id toolbar
 id tvAppName
+id tvAttachedContact
 id tvCategoryName
 id tvDeadline
 id tvDeadlinePicker
@@ -68,6 +73,10 @@ id tvEmpty
 id tvHeader
 id tvTaskCount
 id tvTitle
+id widget_item_container
+id widget_item_deadline
+id widget_item_title
+id widget_list
 layout activity_category
 layout activity_detail
 layout activity_main
@@ -77,6 +86,8 @@ layout dialog_add_todo
 layout item_category
 layout item_category_header
 layout item_todo
+layout item_todo_widget
+layout todo_widget
 menu menu_main
 mipmap ic_dailytodos
 mipmap ic_dailytodos_foreground
@@ -111,3 +122,4 @@ string msg_todo_added
 style DialogTheme
 style Theme_TodoApp
 style ToolbarTitle
+xml todo_widget_info

@@ -4,7 +4,7 @@
             "outputFile": "com.example.todoapp-mergeDebugResources-29:/values-v26/values-v26.xml",
             "map": [
                 {
-                    "source": "/Users/admin/.gradle/caches/9.1.0/transforms/5b67104fc1c05c6581bbea8c6db355bf/transformed/appcompat-1.6.1/res/values-v26/values-v26.xml",
+                    "source": "/Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/5b67104fc1c05c6581bbea8c6db355bf/transformed/appcompat-1.6.1/res/values-v26/values-v26.xml",
                     "from": {
                         "startLines": "2,3,4,8,12,16",
                         "startColumns": "4,4,4,4,4,4",

@@ -9,156 +9,202 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-11-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:5:5-77
-11-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:5:22-74
+11-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:5:5-77
+11-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:5:22-74
 12    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-12-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:6:5-79
-12-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:6:22-76
-13
-14    <permission
-14-->[androidx.core:core:1.9.0] /Users/admin/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
-15        android:name="com.example.todoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-15-->[androidx.core:core:1.9.0] /Users/admin/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
-16        android:protectionLevel="signature" />
-16-->[androidx.core:core:1.9.0] /Users/admin/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
-17
-18    <uses-permission android:name="com.example.todoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-18-->[androidx.core:core:1.9.0] /Users/admin/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
-18-->[androidx.core:core:1.9.0] /Users/admin/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
-19
-20    <application
-20-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:8:5-44:19
-21        android:allowBackup="true"
-21-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:9:9-35
-22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-22-->[androidx.core:core:1.9.0] /Users/admin/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
-23        android:debuggable="true"
-24        android:extractNativeLibs="false"
-25        android:icon="@drawable/ic_check_circle"
-25-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:10:9-49
-26        android:label="@string/app_name"
-26-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:11:9-41
-27        android:roundIcon="@drawable/ic_check_circle"
-27-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:12:9-54
-28        android:supportsRtl="true"
-28-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:13:9-35
-29        android:testOnly="true"
-30        android:theme="@style/Theme.TodoApp" >
-30-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:14:9-45
-31        <activity
-31-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:16:9-24:20
-32            android:name="com.example.todoapp.activities.SplashActivity"
-32-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:17:13-54
-33            android:exported="true"
-33-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:18:13-36
-34            android:theme="@style/Theme.AppCompat.NoActionBar" >
-34-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:19:13-63
-35            <intent-filter>
-35-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:20:13-23:29
-36                <action android:name="android.intent.action.MAIN" />
-36-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:21:17-69
-36-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:21:25-66
-37
-38                <category android:name="android.intent.category.LAUNCHER" />
-38-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:22:17-77
-38-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:22:27-74
-39            </intent-filter>
-40        </activity>
-41        <activity
-41-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:26:9-28:40
-42            android:name="com.example.todoapp.activities.CategoryActivity"
-42-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:27:13-56
-43            android:exported="false" />
-43-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:28:13-37
+12-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:6:5-79
+12-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:6:22-76
+13    <uses-permission android:name="android.permission.READ_CONTACTS" />
+13-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:7:5-72
+13-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:7:22-69
+14    <uses-permission android:name="android.permission.READ_CALENDAR" />
+14-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:8:5-72
+14-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:8:22-69
+15    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+15-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:9:5-73
+15-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:9:22-70
+16
+17    <permission
+17-->[androidx.core:core:1.9.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+18        android:name="com.example.todoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+18-->[androidx.core:core:1.9.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+19        android:protectionLevel="signature" />
+19-->[androidx.core:core:1.9.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+20
+21    <uses-permission android:name="com.example.todoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+21-->[androidx.core:core:1.9.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+21-->[androidx.core:core:1.9.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+22
+23    <application
+23-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:11:5-67:19
+24        android:allowBackup="true"
+24-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:12:9-35
+25        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+25-->[androidx.core:core:1.9.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/d51a09a200588e1d23140768deb74c0a/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+26        android:debuggable="true"
+27        android:extractNativeLibs="false"
+28        android:icon="@drawable/ic_check_circle"
+28-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:13:9-49
+29        android:label="@string/app_name"
+29-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:14:9-41
+30        android:roundIcon="@drawable/ic_check_circle"
+30-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:15:9-54
+31        android:supportsRtl="true"
+31-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:16:9-35
+32        android:testOnly="true"
+33        android:theme="@style/Theme.TodoApp" >
+33-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:17:9-45
+34        <activity
+34-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:19:9-27:20
+35            android:name="com.example.todoapp.activities.SplashActivity"
+35-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:20:13-54
+36            android:exported="true"
+36-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:21:13-36
+37            android:theme="@style/Theme.AppCompat.NoActionBar" >
+37-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:22:13-63
+38            <intent-filter>
+38-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:23:13-26:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:24:17-69
+39-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:24:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:25:17-77
+41-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:25:27-74
+42            </intent-filter>
+43        </activity>
 44        <activity
-44-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:30:9-33:73
-45            android:name="com.example.todoapp.activities.MainActivity"
-45-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:31:13-52
-46            android:exported="false"
-46-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:32:13-37
-47            android:parentActivityName="com.example.todoapp.activities.CategoryActivity" />
-47-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:33:13-70
-48        <activity
-48-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:35:9-38:69
-49            android:name="com.example.todoapp.activities.DetailActivity"
-49-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:36:13-54
-50            android:exported="false"
-50-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:37:13-37
-51            android:parentActivityName="com.example.todoapp.activities.MainActivity" />
-51-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:38:13-66
-52
-53        <receiver
-53-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:40:9-42:40
-54            android:name="com.example.todoapp.database.NotificationReceiver"
-54-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:41:13-58
-55            android:exported="false" />
-55-->/Users/admin/LTDD/Version2/app/src/main/AndroidManifest.xml:42:13-37
-56
-57        <provider
-57-->[androidx.emoji2:emoji2:1.2.0] /Users/admin/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
-58            android:name="androidx.startup.InitializationProvider"
-58-->[androidx.emoji2:emoji2:1.2.0] /Users/admin/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
-59            android:authorities="com.example.todoapp.androidx-startup"
-59-->[androidx.emoji2:emoji2:1.2.0] /Users/admin/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
-60            android:exported="false" >
-60-->[androidx.emoji2:emoji2:1.2.0] /Users/admin/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
-61            <meta-data
-61-->[androidx.emoji2:emoji2:1.2.0] /Users/admin/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
-62                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-62-->[androidx.emoji2:emoji2:1.2.0] /Users/admin/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
-63                android:value="androidx.startup" />
-63-->[androidx.emoji2:emoji2:1.2.0] /Users/admin/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
-64            <meta-data
-64-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/admin/.gradle/caches/9.1.0/transforms/85972c70acd32544eda8e40a2a1bde02/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
-65                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-65-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/admin/.gradle/caches/9.1.0/transforms/85972c70acd32544eda8e40a2a1bde02/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
-66                android:value="androidx.startup" />
-66-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/admin/.gradle/caches/9.1.0/transforms/85972c70acd32544eda8e40a2a1bde02/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
-67            <meta-data
-67-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
-68                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-68-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
-69                android:value="androidx.startup" />
-69-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
-70        </provider>
+44-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:29:9-31:40
+45            android:name="com.example.todoapp.activities.CategoryActivity"
+45-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:30:13-56
+46            android:exported="false" />
+46-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:31:13-37
+47        <activity
+47-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:33:9-36:73
+48            android:name="com.example.todoapp.activities.MainActivity"
+48-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:34:13-52
+49            android:exported="false"
+49-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:35:13-37
+50            android:parentActivityName="com.example.todoapp.activities.CategoryActivity" />
+50-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:36:13-70
+51        <activity
+51-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:38:9-41:69
+52            android:name="com.example.todoapp.activities.DetailActivity"
+52-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:39:13-54
+53            android:exported="false"
+53-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:40:13-37
+54            android:parentActivityName="com.example.todoapp.activities.MainActivity" />
+54-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:41:13-66
+55
+56        <receiver
+56-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:43:9-45:40
+57            android:name="com.example.todoapp.database.NotificationReceiver"
+57-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:44:13-58
+58            android:exported="false" />
+58-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:45:13-37
+59
+60        <provider
+60-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:47:9-50:39
+61            android:name="com.example.todoapp.database.TodoProvider"
+61-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:48:13-50
+62            android:authorities="com.example.todoapp.provider"
+62-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:49:13-63
+63            android:exported="true" />
+63-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:50:13-36
+64
+65        <receiver
+65-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:52:9-61:20
+66            android:name="com.example.todoapp.widget.TodoWidget"
+66-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:53:13-46
+67            android:exported="false" >
+67-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:54:13-37
+68            <intent-filter>
+68-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:55:13-57:29
+69                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+69-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:56:17-84
+69-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:56:25-81
+70            </intent-filter>
 71
-72        <receiver
-72-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
-73            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-73-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
-74            android:directBootAware="false"
-74-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
-75            android:enabled="true"
-75-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
-76            android:exported="true"
-76-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
-77            android:permission="android.permission.DUMP" >
-77-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
-78            <intent-filter>
-78-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
-79                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-79-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
-79-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
-80            </intent-filter>
-81            <intent-filter>
-81-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
-82                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-82-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
-82-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
-83            </intent-filter>
-84            <intent-filter>
-84-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
-85                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-85-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
-85-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
-86            </intent-filter>
-87            <intent-filter>
-87-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
-88                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-88-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
-88-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/admin/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
-89            </intent-filter>
-90        </receiver>
-91    </application>
-92
-93</manifest>
+72            <meta-data
+72-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:58:13-60:60
+73                android:name="android.appwidget.provider"
+73-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:59:17-58
+74                android:resource="@xml/todo_widget_info" />
+74-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:60:17-57
+75        </receiver>
+76
+77        <service
+77-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:63:9-65:72
+78            android:name="com.example.todoapp.widget.TodoWidgetService"
+78-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:64:13-53
+79            android:permission="android.permission.BIND_REMOTEVIEWS" />
+79-->/Users/luongnguyenthanhhung/Documents/TodoListApp/app/src/main/AndroidManifest.xml:65:13-69
+80
+81        <provider
+81-->[androidx.emoji2:emoji2:1.2.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+82            android:name="androidx.startup.InitializationProvider"
+82-->[androidx.emoji2:emoji2:1.2.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
+83            android:authorities="com.example.todoapp.androidx-startup"
+83-->[androidx.emoji2:emoji2:1.2.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
+84            android:exported="false" >
+84-->[androidx.emoji2:emoji2:1.2.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
+85            <meta-data
+85-->[androidx.emoji2:emoji2:1.2.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+86-->[androidx.emoji2:emoji2:1.2.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
+87                android:value="androidx.startup" />
+87-->[androidx.emoji2:emoji2:1.2.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/15b1f79b31cd589bfea706685bfd9c80/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/85972c70acd32544eda8e40a2a1bde02/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+89-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/85972c70acd32544eda8e40a2a1bde02/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+90                android:value="androidx.startup" />
+90-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/85972c70acd32544eda8e40a2a1bde02/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+91            <meta-data
+91-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+92                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+93                android:value="androidx.startup" />
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+94        </provider>
+95
+96        <receiver
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+97            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+98            android:directBootAware="false"
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+99            android:enabled="true"
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+100            android:exported="true"
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+101            android:permission="android.permission.DUMP" >
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+102            <intent-filter>
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+103                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+104            </intent-filter>
+105            <intent-filter>
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+106                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+106-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+107            </intent-filter>
+108            <intent-filter>
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+109                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+109-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+110            </intent-filter>
+111            <intent-filter>
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+112                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+112-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/luongnguyenthanhhung/.gradle/caches/9.1.0/transforms/3451af685b34db91bf6c2e6a521c6f3f/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+113            </intent-filter>
+114        </receiver>
+115    </application>
+116
+117</manifest>
