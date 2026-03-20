@@ -1,5 +1,7 @@
 package com.example.todoapp.adapters;
 
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -18,6 +20,7 @@ import com.example.todoapp.R;
 import com.example.todoapp.activities.DetailActivity;
 import com.example.todoapp.database.DatabaseHelper;
 import com.example.todoapp.models.Todo;
+import com.example.todoapp.widget.TodoWidget;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -61,8 +64,8 @@ public class TodoAdapter extends RecyclerView.Adapter<TodoAdapter.ViewHolder> {
         h.cbDone.setChecked(todo.isCompleted());
         h.cbDone.setOnCheckedChangeListener((btn, checked) -> {
             todo.setCompleted(checked);
-            db.updateTodo(checked ? todo : todo); // Logic remains update
             db.updateTodo(todo);
+            updateWidget();
             notifyItemChanged(position);
         });
 
@@ -72,6 +75,12 @@ public class TodoAdapter extends RecyclerView.Adapter<TodoAdapter.ViewHolder> {
             intent.putExtra(DetailActivity.EXTRA_TODO_ID, todo.getId());
             context.startActivity(intent);
         });
+    }
+
+    private void updateWidget() {
+        AppWidgetManager manager = AppWidgetManager.getInstance(context);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(context, TodoWidget.class));
+        manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_list);
     }
 
     @Override

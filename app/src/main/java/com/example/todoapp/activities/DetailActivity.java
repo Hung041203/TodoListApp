@@ -4,6 +4,8 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -33,6 +35,7 @@ import com.example.todoapp.R;
 import com.example.todoapp.database.DatabaseHelper;
 import com.example.todoapp.database.NotificationHelper;
 import com.example.todoapp.models.Todo;
+import com.example.todoapp.widget.TodoWidget;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -100,7 +103,6 @@ public class DetailActivity extends AppCompatActivity {
             return;
         }
 
-        // Populate fields
         etTitle.setText(todo.getTitle());
         etNotes.setText(todo.getNotes());
         selectedDeadline[0] = todo.getDeadline() != null ? todo.getDeadline() : "";
@@ -128,12 +130,19 @@ public class DetailActivity extends AppCompatActivity {
                         .setPositiveButton("Xoá", (d, w) -> {
                             db.deleteTodo(todo.getId());
                             NotificationHelper.cancelNotification(this, todo.getId());
+                            updateWidget();
                             Toast.makeText(this, "Đã xoá!", Toast.LENGTH_SHORT).show();
                             finish();
                         })
                         .setNegativeButton("Huỷ", null)
                         .show()
         );
+    }
+
+    private void updateWidget() {
+        AppWidgetManager manager = AppWidgetManager.getInstance(this);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(this, TodoWidget.class));
+        manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_list);
     }
 
     private void updateContactUi() {
@@ -178,14 +187,10 @@ public class DetailActivity extends AppCompatActivity {
         if (requestCode == PERMISSION_REQUEST_CONTACT) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 openContactPicker();
-            } else {
-                Toast.makeText(this, "Quyền truy cập danh bạ bị từ chối", Toast.LENGTH_SHORT).show();
             }
         } else if (requestCode == PERMISSION_REQUEST_CALENDAR) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 addEventToCalendar();
-            } else {
-                Toast.makeText(this, "Quyền truy cập lịch bị từ chối", Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -202,32 +207,28 @@ public class DetailActivity extends AppCompatActivity {
     }
 
     private void addEventToCalendar() {
-        // Thực hành Calendar Provider: Ghi dữ liệu vào Lịch hệ thống
         if (selectedDeadline[0].isEmpty()) {
             Toast.makeText(this, "Vui lòng chọn deadline trước", Toast.LENGTH_SHORT).show();
             return;
         }
-
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
             Date date = sdf.parse(selectedDeadline[0]);
             if (date == null) return;
 
             long startMillis = date.getTime();
-            long endMillis = startMillis + (60 * 60 * 1000); // Mặc định 1 giờ
+            long endMillis = startMillis + (60 * 60 * 1000);
 
             ContentValues values = new ContentValues();
             values.put(CalendarContract.Events.DTSTART, startMillis);
             values.put(CalendarContract.Events.DTEND, endMillis);
             values.put(CalendarContract.Events.TITLE, "[TODO] " + etTitle.getText().toString());
             values.put(CalendarContract.Events.DESCRIPTION, etNotes.getText().toString() + "\n" + (selectedContactInfo != null ? selectedContactInfo : ""));
-            values.put(CalendarContract.Events.CALENDAR_ID, 1); // Calendar mặc định
+            values.put(CalendarContract.Events.CALENDAR_ID, 1);
             values.put(CalendarContract.Events.EVENT_TIMEZONE, TimeZone.getDefault().getID());
 
             Uri uri = getContentResolver().insert(CalendarContract.Events.CONTENT_URI, values);
-            if (uri != null) {
-                Toast.makeText(this, "Đã thêm vào Lịch hệ thống!", Toast.LENGTH_LONG).show();
-            }
+            if (uri != null) Toast.makeText(this, "Đã thêm vào Lịch hệ thống!", Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(this, "Lỗi khi thêm vào lịch", Toast.LENGTH_SHORT).show();
         }
@@ -235,22 +236,18 @@ public class DetailActivity extends AppCompatActivity {
 
     private void saveTodo() {
         String title = etTitle.getText().toString().trim();
-        String notes = etNotes.getText().toString().trim();
         if (title.isEmpty()) {
             Toast.makeText(this, "Tiêu đề không được để trống", Toast.LENGTH_SHORT).show();
             return;
         }
-        if (selectedDeadline[0].isEmpty()) {
-            Toast.makeText(this, "Vui lòng chọn deadline", Toast.LENGTH_SHORT).show();
-            return;
-        }
         todo.setTitle(title);
-        todo.setNotes(notes);
+        todo.setNotes(etNotes.getText().toString().trim());
         todo.setDeadline(selectedDeadline[0]);
         todo.setCompleted(cbCompleted.isChecked());
         todo.setContactInfo(selectedContactInfo);
         
         db.updateTodo(todo);
+        updateWidget();
         NotificationHelper.scheduleNotification(this, todo);
 
         Toast.makeText(this, "Đã lưu!", Toast.LENGTH_SHORT).show();

@@ -3,6 +3,8 @@ package com.example.todoapp.activities;
 import android.Manifest;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -28,6 +30,7 @@ import com.example.todoapp.adapters.TodoAdapter;
 import com.example.todoapp.database.DatabaseHelper;
 import com.example.todoapp.database.NotificationHelper;
 import com.example.todoapp.models.Todo;
+import com.example.todoapp.widget.TodoWidget;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.text.SimpleDateFormat;
@@ -87,13 +90,7 @@ public class MainActivity extends AppCompatActivity {
 
         FloatingActionButton fab = findViewById(R.id.fab);
         
-        boolean isSpecialCategory = currentCategory != null && (
-                currentCategory.equals(getString(R.string.cat_today)) ||
-                currentCategory.equals(getString(R.string.cat_next_7_days)) ||
-                currentCategory.equals(getString(R.string.cat_this_week)) ||
-                currentCategory.equals(getString(R.string.cat_overdue))
-        );
-        
+        boolean isSpecialCategory = isSpecialCategory(currentCategory);
         if (isSpecialCategory) {
             fab.setVisibility(View.GONE);
         } else {
@@ -102,9 +99,21 @@ public class MainActivity extends AppCompatActivity {
         }
 
         checkNotificationPermission();
-        
-        // Kích hoạt thông báo tổng hợp buổi sáng
         NotificationHelper.scheduleDailySummary(this);
+    }
+
+    private boolean isSpecialCategory(String category) {
+        if (category == null) return false;
+        return category.equals(getString(R.string.cat_today)) ||
+               category.equals(getString(R.string.cat_next_7_days)) ||
+               category.equals(getString(R.string.cat_this_week)) ||
+               category.equals(getString(R.string.cat_overdue));
+    }
+
+    private void updateWidget() {
+        AppWidgetManager manager = AppWidgetManager.getInstance(this);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(this, TodoWidget.class));
+        manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_list);
     }
 
     private void setupSwipeAction() {
@@ -126,6 +135,7 @@ public class MainActivity extends AppCompatActivity {
                             .setPositiveButton("Xoá", (d, w) -> {
                                 db.deleteTodo(todo.getId());
                                 NotificationHelper.cancelNotification(MainActivity.this, todo.getId());
+                                updateWidget();
                                 loadTodos();
                                 Toast.makeText(MainActivity.this, "Đã xoá!", Toast.LENGTH_SHORT).show();
                             })
@@ -135,21 +145,11 @@ public class MainActivity extends AppCompatActivity {
                 } else if (direction == ItemTouchHelper.RIGHT) {
                     todo.setCompleted(!todo.isCompleted());
                     db.updateTodo(todo);
+                    updateWidget();
                     NotificationHelper.scheduleNotification(MainActivity.this, todo);
                     adapter.notifyItemChanged(position);
-                    
-                    boolean isSpecialCategory = currentCategory != null && (
-                            currentCategory.equals(getString(R.string.cat_today)) ||
-                            currentCategory.equals(getString(R.string.cat_next_7_days)) ||
-                            currentCategory.equals(getString(R.string.cat_this_week)) ||
-                            currentCategory.equals(getString(R.string.cat_overdue))
-                    );
-                    if (isSpecialCategory) {
-                        loadTodos();
-                    }
-                    
-                    String status = todo.isCompleted() ? "Đã xong!" : "Chưa xong!";
-                    Toast.makeText(MainActivity.this, status, Toast.LENGTH_SHORT).show();
+                    if (isSpecialCategory(currentCategory)) loadTodos();
+                    Toast.makeText(MainActivity.this, todo.isCompleted() ? "Đã xong!" : "Chưa xong!", Toast.LENGTH_SHORT).show();
                 }
             }
         };
@@ -160,18 +160,6 @@ public class MainActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, PERMISSION_REQUEST_CODE);
-            }
-        }
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSION_REQUEST_CODE) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(this, "Đã cấp quyền thông báo!", Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(this, "Ứng dụng cần quyền thông báo để nhắc nhở công việc", Toast.LENGTH_LONG).show();
             }
         }
     }
@@ -189,7 +177,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override public boolean onSupportNavigateUp() { onBackPressed(); return true; }
-    @Override protected void onResume() { super.onResume(); loadTodos(); }
+    @Override protected void onResume() { 
+        super.onResume(); 
+        loadTodos(); 
+        updateWidget(); 
+    }
 
     private void loadTodos() {
         List<Todo> todos = getFilteredTodos();
@@ -204,14 +196,12 @@ public class MainActivity extends AppCompatActivity {
 
     private List<Todo> getFilteredTodos() {
         List<Todo> baseList;
-        boolean isSpecialCategory = currentCategory != null && (
-                currentCategory.equals(getString(R.string.cat_today)) ||
-                currentCategory.equals(getString(R.string.cat_next_7_days)) ||
-                currentCategory.equals(getString(R.string.cat_this_week)) ||
-                currentCategory.equals(getString(R.string.cat_overdue))
-        );
-        if (currentCategory == null || isSpecialCategory) baseList = db.getAllTodos();
-        else baseList = db.getTodosByCategory(currentCategory);
+        // Logic mới: Nếu là Today/Next 7 days... thì lấy ALL todos để lọc theo thời gian
+        if (currentCategory == null || isSpecialCategory(currentCategory)) {
+            baseList = db.getAllTodos();
+        } else {
+            baseList = db.getTodosByCategory(currentCategory);
+        }
 
         List<Todo> result = new ArrayList<>();
         Boolean statusFilter = null;
@@ -220,16 +210,13 @@ public class MainActivity extends AppCompatActivity {
 
         for (Todo t : baseList) {
             if (!searchQuery.isEmpty() && !t.getTitle().toLowerCase().contains(searchQuery.toLowerCase())) continue;
-            
-            if (isSpecialCategory && t.isCompleted()) continue;
+            if (isSpecialCategory(currentCategory) && t.isCompleted()) continue;
 
             boolean matchesStatus = (statusFilter == null) || (t.isCompleted() == statusFilter);
             if (!matchesStatus) continue;
 
-            boolean timeFilterActive = !selectedFilters[0] || isSpecialCategory;
-            if (timeFilterActive) {
-                if (!isWithinSelectedTime(t.getDeadline())) continue;
-            }
+            if (!isWithinSelectedTime(t.getDeadline())) continue;
+            
             result.add(t);
         }
         return result;
@@ -243,8 +230,7 @@ public class MainActivity extends AppCompatActivity {
             if (!hasDeadline) return false;
             try {
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
-                Date date = sdf.parse(deadline);
-                return date != null && date.before(new Date());
+                return sdf.parse(deadline).before(new Date());
             } catch (Exception e) { return false; }
         }
 
@@ -252,32 +238,32 @@ public class MainActivity extends AppCompatActivity {
         try {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
             Date date = sdf.parse(deadline);
-            if (date == null) return false;
             Calendar cal = Calendar.getInstance();
             long nowMillis = System.currentTimeMillis();
+            
             if (selectedFilters[3]) {
                 Calendar target = Calendar.getInstance();
                 target.setTime(date);
-                if (cal.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
-                    cal.get(Calendar.DAY_OF_YEAR) == target.get(Calendar.DAY_OF_YEAR)) return true;
+                return cal.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
+                       cal.get(Calendar.DAY_OF_YEAR) == target.get(Calendar.DAY_OF_YEAR);
             }
             if (selectedFilters[4]) {
                 long diff = date.getTime() - nowMillis;
-                if (diff >= 0 && diff <= 7L * 24 * 60 * 60 * 1000) return true;
+                return diff >= 0 && diff <= 7L * 24 * 60 * 60 * 1000;
             }
             if (selectedFilters[5]) {
                 Calendar target = Calendar.getInstance();
                 target.setTime(date);
-                if (cal.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
-                    cal.get(Calendar.MONTH) == target.get(Calendar.MONTH)) return true;
+                return cal.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
+                       cal.get(Calendar.MONTH) == target.get(Calendar.MONTH);
             }
             if (selectedFilters[6]) {
                 Calendar target = Calendar.getInstance();
                 target.setTime(date);
-                if (cal.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
-                    cal.get(Calendar.WEEK_OF_YEAR) == target.get(Calendar.WEEK_OF_YEAR)) return true;
+                return cal.get(Calendar.YEAR) == target.get(Calendar.YEAR) &&
+                       cal.get(Calendar.WEEK_OF_YEAR) == target.get(Calendar.WEEK_OF_YEAR);
             }
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) { }
         return false;
     }
 
@@ -303,52 +289,40 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showFilterDialog() {
-        boolean isSpecialTime = currentCategory != null && (
-                currentCategory.equals(getString(R.string.cat_today)) ||
-                currentCategory.equals(getString(R.string.cat_next_7_days)) ||
-                currentCategory.equals(getString(R.string.cat_this_week)) ||
-                currentCategory.equals(getString(R.string.cat_overdue))
-        );
-        boolean isOverdueView = currentCategory != null && currentCategory.equals(getString(R.string.cat_overdue));
+        boolean isSpecial = isSpecialCategory(currentCategory);
         List<String> visibleNames = new ArrayList<>();
         List<Integer> visibleIndices = new ArrayList<>();
         for (int i = 0; i < filterNames.length; i++) {
-            if (isSpecialTime && (i == 3 || i == 4 || i == 5 || i == 6)) continue;
-            if (isOverdueView && (i == 1 || i == 2 || i == 3 || i == 4 || i == 5 || i == 6 || i == 7)) continue;
+            if (isSpecial && (i == 3 || i == 4 || i == 5 || i == 6)) continue;
             visibleNames.add(filterNames[i]);
             visibleIndices.add(i);
         }
         final String[] namesArray = visibleNames.toArray(new String[0]);
         final boolean[] checkedArray = new boolean[visibleIndices.size()];
         for (int i = 0; i < visibleIndices.size(); i++) checkedArray[i] = selectedFilters[visibleIndices.get(i)];
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle(R.string.dialog_title_filter);
-        builder.setMultiChoiceItems(namesArray, checkedArray, (dialog, which, isChecked) -> {
-            int originalIndex = visibleIndices.get(which);
-            if (originalIndex == 0 && isChecked) {
-                for (int i = 0; i < checkedArray.length; i++) {
-                    if (visibleIndices.get(i) != 0) {
-                        checkedArray[i] = false;
-                        ((AlertDialog) dialog).getListView().setItemChecked(i, false);
-                    }
-                }
-            } else if (isChecked) {
-                for (int i = 0; i < checkedArray.length; i++) {
-                    if (visibleIndices.get(i) == 0) {
-                        checkedArray[i] = false;
+        
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_title_filter)
+                .setMultiChoiceItems(namesArray, checkedArray, (dialog, which, isChecked) -> {
+                    int originalIndex = visibleIndices.get(which);
+                    if (originalIndex == 0 && isChecked) {
+                        for (int i = 0; i < checkedArray.length; i++) {
+                            if (i != which) {
+                                checkedArray[i] = false;
+                                ((AlertDialog) dialog).getListView().setItemChecked(i, false);
+                            }
+                        }
+                    } else if (isChecked) {
+                        checkedArray[0] = false;
                         ((AlertDialog) dialog).getListView().setItemChecked(0, false);
-                        break;
                     }
-                }
-            }
-            checkedArray[which] = isChecked;
-        });
-        builder.setPositiveButton(R.string.btn_filter, (dialog, which) -> {
-            for (int i = 0; i < visibleIndices.size(); i++) selectedFilters[visibleIndices.get(i)] = checkedArray[i];
-            loadTodos();
-        });
-        builder.setNegativeButton(R.string.btn_cancel, null);
-        builder.show();
+                    checkedArray[which] = isChecked;
+                })
+                .setPositiveButton(R.string.btn_filter, (dialog, which) -> {
+                    for (int i = 0; i < visibleIndices.size(); i++) selectedFilters[visibleIndices.get(i)] = checkedArray[i];
+                    loadTodos();
+                })
+                .setNegativeButton(R.string.btn_cancel, null).show();
     }
 
     private void showAddTodoDialog() {
@@ -362,27 +336,16 @@ public class MainActivity extends AppCompatActivity {
                 .setTitle(R.string.dialog_title_add_todo)
                 .setView(dialogView)
                 .setPositiveButton(R.string.btn_add, (dlg, which) -> {
-                    String title    = etTitle.getText().toString().trim();
-                    String notes    = etNotes.getText().toString().trim();
-                    String deadline = selectedDeadline[0];
-                    if (title.isEmpty()) { Toast.makeText(this, R.string.msg_enter_title, Toast.LENGTH_SHORT).show(); return; }
-                    if (deadline.isEmpty()) { Toast.makeText(this, R.string.msg_select_deadline, Toast.LENGTH_SHORT).show(); return; }
-                    String categoryToSave = currentCategory;
-                    if (currentCategory != null && (
-                            currentCategory.equals(getString(R.string.cat_today)) ||
-                            currentCategory.equals(getString(R.string.cat_next_7_days)) ||
-                            currentCategory.equals(getString(R.string.cat_this_week)) ||
-                            currentCategory.equals(getString(R.string.cat_overdue))
-                    )) categoryToSave = null;
-                    Todo todo = new Todo(title, deadline, categoryToSave, notes);
+                    String title = etTitle.getText().toString().trim();
+                    if (title.isEmpty()) return;
+                    Todo todo = new Todo(title, selectedDeadline[0], currentCategory, etNotes.getText().toString().trim());
                     long id = db.insertTodo(todo);
                     todo.setId((int) id);
+                    updateWidget();
                     NotificationHelper.scheduleNotification(this, todo);
                     loadTodos();
-                    Toast.makeText(this, R.string.msg_todo_added, Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton(R.string.btn_cancel, null)
-                .show();
+                .setNegativeButton(R.string.btn_cancel, null).show();
     }
 
     private void pickDateTime(TextView tvDeadline, String[] selectedDeadline) {
